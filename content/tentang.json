@@ -1,0 +1,129 @@
+{
+  "seo": {
+    "title": "Tentang Grounds and Rounds — Cerita, Suasana & Lokasi Bintaro",
+    "description": "Kenali Grounds and Rounds di Bintaro: cerita brand, suasana, fasilitas, lokasi di Jl. Jombang Raya, jam buka 08.00–22.00, dan kontak WhatsApp.",
+    "keywords": [
+      "tentang Grounds and Rounds",
+      "suasana Grounds and Rounds",
+      "fasilitas Grounds and Rounds",
+      "lokasi Grounds and Rounds",
+      "Grounds and Rounds Bintaro"
+    ]
+  },
+  "hero": {
+    "title": "Kopi, padel, dan sudut santai di Bintaro.",
+    "subtitle": "Grounds and Rounds adalah coffee shop di Bintaro yang terbuka untuk siapa saja: pemain padel, teman nongkrong, atau yang sekadar ingin cari kopi enak.",
+    "image": {
+      "src": "/images/counter-customer.jpg",
+      "alt": "Pelanggan memesan di counter Grounds and Rounds dengan barista dan dinding signage"
+    },
+    "secondaryImage": {
+      "src": "/images/barista.jpg",
+      "alt": "Barista Grounds and Rounds sedang menyiapkan espresso di balik counter"
+    }
+  },
+  "story": {
+    "title": "Satu tempat untuk main dan ngopi.",
+    "paragraphs": [
+      "Grounds and Rounds ada di Jl. Jombang Raya, Bintaro. Counter kami jadi tempat singgah yang gampang dijangkau, entah sebelum berangkat, setelah selesai main, atau saat cuma ingin cari tempat duduk sebentar.",
+      "Pilihan minumannya cukup lengkap: kopi susu, americano dengan rasa buah, non-kopi, teh, smoothies, sampai air mineral. Kalau lapar, ada pastry, camilan, dan main course yang porsinya pas.",
+      "Semua menu tersedia setiap hari, 08.00–22.00. Tidak ada order online atau biaya tambahan; cukup datang, pilih, lalu nikmati di tempat atau bawa pulang."
+    ],
+    "quote": "Mau datang pakai baju olahraga atau santai, sama-sama boleh. Yang penting tidak lewat jam tutup."
+  },
+  "vibe": {
+    "title": "Terang, terbuka, dan enak buat nongkrong.",
+    "body": "Ruangan kami terang dan terbuka, dengan lantai terrazzo, meja hijau, dan kursi kayu. Enak buat duduk santai, menunggu giliran main, atau makan bareng teman.",
+    "images": [
+      {
+        "src": "/images/interior-main.jpg",
+        "alt": "Interior Grounds and Rounds dengan meja hijau, kursi kayu, dan counter marmer",
+        "caption": "Area duduk yang terang dan lapang"
+      },
+      {
+        "src": "/images/matcha-croissant-table.jpg",
+        "alt": "Tiga orang menikmati matcha latte, kopi susu, dan croissant di meja hijau Grounds and Rounds",
+        "caption": "Ngobrol santai sambil ngopi dan ngemil"
+      },
+      {
+        "src": "/images/interior-side.jpg",
+        "alt": "Sudut ruangan Grounds and Rounds dengan dinding terrazzo dan tulisan Grounds and Rounds",
+        "caption": "Sudut duduk dengan dinding terrazzo"
+      },
+      {
+        "src": "/images/drinks-toast.jpg",
+        "alt": "Dua gelas kopi susu Grounds and Rounds dipegang barista",
+        "caption": "Kopi susu untuk dibawa atau diminum di tempat"
+      },
+      {
+        "src": "/images/hands-drinks.jpg",
+        "alt": "Dua gelas kopi Grounds and Rounds dipegang pengunjung",
+        "caption": "Dua gelas kopi susu siap dinikmati"
+      },
+      {
+        "src": "/images/court-green-drink.jpg",
+        "alt": "Matcha dingin di atas raket padel putih di lapangan tanah liat",
+        "caption": "Matcha dingin di sela permainan"
+      }
+    ]
+  },
+  "videos": {
+    "title": "Sekilas suasana Grounds and Rounds",
+    "body": "Dua klip pendek ini memberi gambaran suasana kedai: area counter, minuman yang disiapkan, dan meja yang siap dinikmati.",
+    "items": [
+      {
+        "src": "/videos/signage-to-pastry.mp4",
+        "poster": "/images/video-signage-pastry.jpg",
+        "alt": "Video suasana kedai: papan nama di dinding, counter marmer, lalu meja berisi pastry dan minuman",
+        "caption": "Suasana kedai dari counter sampai meja"
+      },
+      {
+        "src": "/videos/barista-counter.mp4",
+        "poster": "/images/video-barista-counter.jpg",
+        "alt": "Barista Grounds and Rounds menyiapkan minuman di balik counter dengan mesin espresso dan etalase",
+        "caption": "Barista menyiapkan minuman di counter"
+      }
+    ]
+  },
+  "facilities": {
+    "title": "Sederhana, cukup untuk mampir sebentar atau lama.",
+    "items": [
+      {
+        "icon": "court",
+        "title": "Lokasi gampang dijangkau",
+        "text": "Grounds and Rounds berada di Jl. Jombang Raya No.41A, Pd. Pucung, dekat area padel dan permukiman sekitar."
+      },
+      {
+        "icon": "cup",
+        "title": "Kopi dan non-kopi",
+        "text": "Espresso-based, americano, matcha, chocolate, teh, smoothies, sampai air mineral."
+      },
+      {
+        "icon": "seating",
+        "title": "Area duduk indoor",
+        "text": "Meja hijau dan kursi kayu untuk nongkrong, menunggu giliran, atau makan siang."
+      },
+      {
+        "icon": "takeaway",
+        "title": "Cup praktis buat dibawa",
+        "text": "Minuman disajikan dalam cup takeaway, praktis dibawa ke pinggir lapangan."
+      }
+    ]
+  },
+  "location": {
+    "title": "Cara mampir ke Grounds and Rounds",
+    "body": "Grounds and Rounds berada di Jl. Jombang Raya No.41A, Pd. Pucung, Tangerang Selatan. Alamat, peta, jam buka, dan kontak resmi ada di bawah.",
+    "addressLabel": "Alamat lengkap",
+    "hoursLabel": "Jam buka",
+    "whatsappLabel": "WhatsApp",
+    "instagramLabel": "Instagram",
+    "mapsCta": "Buka rute di Google Maps",
+    "whatsappCta": "Chat WhatsApp"
+  },
+  "cta": {
+    "title": "Lapar setelah main? Mampir makan dulu.",
+    "body": "Grounds and Rounds buka setiap hari 08.00–22.00 di Jl. Jombang Raya, Bintaro. Cek rute, lalu langsung datang.",
+    "locationLabel": "Buka rute di Google Maps",
+    "whatsappLabel": "Tanya via WhatsApp"
+  }
+}

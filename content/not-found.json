@@ -1,0 +1,12 @@
+{
+  "code": "404",
+  "title": "Halaman tidak ditemukan",
+  "message": "Halaman yang kamu cari tidak tersedia atau sudah dipindahkan. Mulai lagi dari Beranda, atau kunjungi halaman lain lewat tautan di bawah.",
+  "homeCtaLabel": "Kembali ke Beranda",
+  "linksLabel": "Halaman lain di situs ini",
+  "links": [
+    { "label": "Menu", "href": "/menu" },
+    { "label": "Tentang", "href": "/tentang" },
+    { "label": "Event", "href": "/event" }
+  ]
+}

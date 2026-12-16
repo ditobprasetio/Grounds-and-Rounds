@@ -1,0 +1,81 @@
+{
+  "brand": {
+    "name": "Grounds and Rounds",
+    "shortName": "Grounds & Rounds",
+    "alternateName": "Grounds & Rounds",
+    "tagline": "Coffee shop di Bintaro",
+    "description": "Grounds and Rounds adalah coffee shop di Bintaro untuk siapa saja: pemain padel, teman nongkrong, atau yang ingin cari kopi enak. Buka tiap hari 08.00–22.00.",
+    "logo": {
+      "src": "/images/logo.png",
+      "alt": "Logo Grounds and Rounds dengan maskot senyum hijau lime dan raket padel"
+    }
+  },
+  "seo": {
+    "ogImage": {
+      "src": "/images/og-cover.jpg",
+      "alt": "Grounds and Rounds — coffee shop di Bintaro, buka setiap hari 08.00–22.00",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "whatsapp": {
+    "number": "6287880668141",
+    "defaultMessage": "Halo Grounds and Rounds! Saya mau tanya soal menu dan lokasi di Bintaro."
+  },
+  "hours": {
+    "label": "Buka setiap hari",
+    "time": "08.00–22.00",
+    "opens": "08:00",
+    "closes": "22:00",
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ]
+  },
+  "location": {
+    "streetAddress": "Jl. Jombang Raya No.41A, Pd. Pucung, Kec. Pd. Aren",
+    "locality": "Kota Tangerang Selatan",
+    "region": "Banten",
+    "postalCode": "15414",
+    "country": "ID",
+    "areaServed": "Bintaro, Tangerang Selatan",
+    "currenciesAccepted": "IDR",
+    "latitude": -6.2911693,
+    "longitude": 106.7045855,
+    "mapsUrl": "https://maps.app.goo.gl/EjpuokfgLg32fyij8",
+    "mapTitle": "Peta lokasi Grounds and Rounds di Jl. Jombang Raya, Bintaro"
+  },
+  "instagram": {
+    "url": "https://www.instagram.com/grounds__and__rounds/"
+  },
+  "nav": {
+    "items": [
+      { "label": "Beranda", "href": "/" },
+      { "label": "Menu", "href": "/menu" },
+      { "label": "Tentang", "href": "/tentang" },
+      { "label": "Event", "href": "/event" }
+    ],
+    "locationCta": "Ke Lokasi",
+    "openMenuLabel": "Buka menu navigasi",
+    "closeMenuLabel": "Tutup menu navigasi",
+    "skipLink": "Lewati ke konten utama",
+    "headerAriaLabel": "Navigasi utama"
+  },
+  "footer": {
+    "tagline": "Kopi, pastry, dan tempat santai di Bintaro. Mampir sebelum atau sesudah main.",
+    "exploreTitle": "Jelajahi",
+    "visitTitle": "Mampir",
+    "contactTitle": "Ngobrol",
+    "mapsCta": "Buka Google Maps",
+    "whatsappCta": "Chat WhatsApp",
+    "instagramCta": "Ikuti Instagram",
+    "privacyLabel": "Kebijakan Privasi",
+    "copyright": "© 2026 Grounds and Rounds. Kopi dan padel, satu lapangan.",
+    "backToTop": "Balik ke atas"
+  }
+}
