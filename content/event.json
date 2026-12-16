@@ -1,0 +1,84 @@
+{
+  "seo": {
+    "title": "Event Bintaro & Acara Komunitas — Grounds and Rounds",
+    "description": "Request event Bintaro untuk acara komunitas di Grounds and Rounds: nonton bareng, kumpul padel, atau acara kecil. Ajukan langsung via WhatsApp.",
+    "keywords": [
+      "event Bintaro",
+      "acara komunitas Bintaro",
+      "request event Bintaro",
+      "event Grounds and Rounds",
+      "cafe Bintaro"
+    ]
+  },
+  "hero": {
+    "title": "Acara komunitas, kopi lancar.",
+    "subtitle": "Grounds and Rounds membuka ruang untuk acara komunitas, nonton bareng, atau kumpul kecil di Bintaro. Ceritakan rencanamu, kami bantu cek ketersediaan tempat dan jadwalnya lewat WhatsApp.",
+    "primaryCtaLabel": "Request acara via WhatsApp",
+    "secondaryCtaLabel": "Lihat jenis acara",
+    "note": "Ketersediaan tempat dan jadwal dikonfirmasi lewat WhatsApp."
+  },
+  "events": [],
+  "eventsSectionTitle": "Event yang Akan Datang",
+  "emptyState": {
+    "title": "Belum ada event yang diumumkan.",
+    "body": "Daftar event Grounds and Rounds masih kosong. Mau bikin acaramu sendiri di sini? Kirim request lewat WhatsApp, kami bantu cek ketersediaan tempat dan jadwalnya.",
+    "ctaLabel": "Tanya ketersediaan via WhatsApp",
+    "illustrationAlt": "Maskot Grounds and Rounds dengan ilustrasi lapangan padel dan bola"
+  },
+  "eventTypes": {
+    "title": "Jenis acara yang bisa di-request.",
+    "body": "Selama tempat dan jadwalnya tersedia, ide acara komunitas berikut bisa dicocokkan dengan ruang Grounds and Rounds di Bintaro.",
+    "items": [
+      {
+        "title": "Nonton bareng",
+        "text": "Final turnamen, match padel, atau acara olahraga lain untuk komunitas."
+      },
+      {
+        "title": "Kumpul komunitas padel",
+        "text": "Meet-up klub, sesi latihan bareng, atau gathering setelah main."
+      },
+      {
+        "title": "Ulang tahun & arisan",
+        "text": "Acara kecil bareng teman, keluarga, atau rekan kerja."
+      },
+      {
+        "title": "Pop-up & bazaar kecil",
+        "text": "Bazaar mini, pameran produk lokal, atau kolaborasi komunitas."
+      }
+    ],
+    "note": "Ketersediaan tempat, kapasitas, dan detail acara dikonfirmasi langsung lewat WhatsApp."
+  },
+  "whatsapp": {
+    "messageTemplate": "Halo Grounds and Rounds! Saya ingin request acara komunitas di Bintaro. Jenis acara: [jenis acara]. Rencana tanggal: [tanggal]. Perkiraan jumlah orang: [jumlah orang]. Boleh dibantu cek ketersediaan tempat dan detailnya? Terima kasih!"
+  },
+  "faq": {
+    "title": "Pertanyaan yang sering ditanya",
+    "items": [
+      {
+        "question": "Bagaimana cara mengajukan request acara di Grounds and Rounds?",
+        "answer": "Kirim pesan lewat WhatsApp ke +62 878-8066-8141 dengan jenis acara, rencana tanggal, dan perkiraan jumlah orang. Ketersediaan tempat akan dikonfirmasi langsung lewat WhatsApp."
+      },
+      {
+        "question": "Apakah jadwal acara bisa berubah?",
+        "answer": "Jadwal acara yang akan datang ditampilkan di halaman ini. Untuk memastikan ketersediaan tanggal untuk acara baru, tanyakan langsung lewat WhatsApp."
+      },
+      {
+        "question": "Bisakah mengajukan acara di luar jam buka?",
+        "answer": "Jam operasional Grounds and Rounds adalah 08.00–22.00 setiap hari. Untuk kebutuhan di luar jam tersebut, tanyakan langsung ketersediaannya lewat WhatsApp."
+      },
+      {
+        "question": "Apakah ada form atau pemesanan online?",
+        "answer": "Tidak ada. Semua komunikasi soal acara dilakukan lewat WhatsApp resmi di +62 878-8066-8141."
+      },
+      {
+        "question": "Di mana lokasi acaranya?",
+        "answer": "Grounds and Rounds berada di Jl. Jombang Raya No.41A, Pd. Pucung, Kec. Pd. Aren, Kota Tangerang Selatan, Banten 15414."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Punya ide acara komunitas?",
+    "body": "Ceritakan jenis acara, tanggal, dan perkiraan jumlah tamu. Request acara diproses lewat WhatsApp resmi Grounds and Rounds.",
+    "buttonLabel": "Request acara via WhatsApp"
+  }
+}

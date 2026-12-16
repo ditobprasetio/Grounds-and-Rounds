@@ -1,0 +1,162 @@
+{
+  "seo": {
+    "title": "Menu Coffee Shop Bintaro — Kopi, Pastry & Main Course",
+    "description": "Menu coffee shop Bintaro di Grounds and Rounds: kopi, smoothies, pastry, dan main course. Harga Rupiah, tersedia tiap hari 08.00–22.00.",
+    "keywords": [
+      "menu coffee shop Bintaro",
+      "menu Grounds and Rounds",
+      "daftar menu Grounds and Rounds",
+      "harga menu Bintaro",
+      "menu kopi Bintaro"
+    ]
+  },
+  "hero": {
+    "title": "Menu lengkap, dari kopi sampai main course.",
+    "subtitle": "Menu coffee shop ini mencakup sembilan kategori, dari kopi susu dan americano sampai smoothies, pastry, camilan, dan main course.",
+    "allDayNote": "Tersedia setiap hari, 08.00–22.00",
+    "priceNote": "Harga dalam Rupiah. Tidak ada biaya tambahan.",
+    "dualPriceNote": "Minuman dengan dua harga tersedia dalam pilihan HOT dan ICE.",
+    "image": {
+      "src": "/images/court-croissant.jpg",
+      "alt": "Croissant dan es kopi di area lapangan padel"
+    }
+  },
+  "categoriesLabel": "Kategori menu",
+  "categories": [
+    {
+      "id": "freshly-brewed-coffee",
+      "navLabel": "Coffee",
+      "name": "Freshly Brewed Coffee",
+      "tagline": "Anytime you need it",
+      "items": [
+        { "name": "Grounds Milk Latte", "prices": { "hot": 32000, "ice": 35000 } },
+        { "name": "Butterscotch Latte", "prices": { "ice": 38000 } },
+        { "name": "Salted Caramel Latte", "prices": { "hot": 35000, "ice": 38000 } },
+        { "name": "Cafe Latte", "prices": { "hot": 35000, "ice": 38000 } },
+        { "name": "Cappuccino", "prices": { "hot": 32000, "ice": 35000 } }
+      ]
+    },
+    {
+      "id": "signature-americano",
+      "navLabel": "Americano",
+      "name": "Clean. Bold. Signature Americano",
+      "items": [
+        { "name": "Americano", "prices": { "hot": 32000, "ice": 35000 } },
+        { "name": "Peach Americano", "prices": { "hot": 37000, "ice": 40000 } },
+        { "name": "Passionfruit Americano", "prices": { "hot": 37000, "ice": 40000 } }
+      ]
+    },
+    {
+      "id": "non-coffee",
+      "navLabel": "Non-Coffee",
+      "name": "Non-Coffee for Chill Sips & Good Mood",
+      "items": [
+        { "name": "Chocolate", "prices": { "hot": 40000, "ice": 43000 } },
+        { "name": "Matcha Latte", "prices": { "hot": 40000, "ice": 43000 } },
+        { "name": "Milky Berries", "prices": { "ice": 43000 } }
+      ]
+    },
+    {
+      "id": "tea",
+      "navLabel": "Tea",
+      "name": "Tea for Cozy Breaks & Calm Feels",
+      "items": [
+        { "name": "Jasmine", "price": 30000 },
+        { "name": "English Breakfast", "price": 30000 },
+        { "name": "Chamomile", "price": 30000 },
+        { "name": "Iced Peach Tea", "price": 30000 },
+        { "name": "Iced Lychee Tea", "price": 30000 }
+      ]
+    },
+    {
+      "id": "hydration",
+      "navLabel": "Hydration",
+      "name": "Hydration Boosts & Everyday Refreshers",
+      "items": [
+        { "name": "Mineral Water", "price": 10000 },
+        { "name": "Pocari Sweat", "price": 15000 },
+        { "name": "You C 1000 Orange", "price": 15000 }
+      ]
+    },
+    {
+      "id": "smoothies",
+      "navLabel": "Smoothies",
+      "name": "Smoothies for Cooldowns & Fresh Energy",
+      "items": [
+        { "name": "Strawberry Banana Smoothies", "price": 50000 },
+        { "name": "Mango Banana Smoothies", "price": 50000 },
+        { "name": "Pink Dragon Smoothies", "price": 50000 }
+      ]
+    },
+    {
+      "id": "pastry",
+      "navLabel": "Pastry",
+      "name": "Pastry for Little Joys",
+      "items": [
+        { "name": "Rainbow Butter", "price": 32000 },
+        { "name": "Pain Au Chocolate", "price": 34000 },
+        { "name": "Pizza Croissant", "price": 36000 },
+        { "name": "Almond Croissant", "price": 38000 },
+        { "name": "Cheesy Smoked Beef", "price": 35000 }
+      ]
+    },
+    {
+      "id": "snacks",
+      "navLabel": "Snacks",
+      "name": "Easy Snacks Between Matches",
+      "items": [
+        { "name": "Truffle Fries", "price": 38000 },
+        { "name": "Dimsum", "price": 35000 },
+        { "name": "Smoked Beef Risol", "price": 30000 },
+        { "name": "Cireng", "price": 28000 },
+        { "name": "Mini Wonton", "price": 35000 }
+      ]
+    },
+    {
+      "id": "main-course",
+      "navLabel": "Main Course",
+      "name": "Main Course for Proper Hunger & Proper Wins",
+      "tone": "dark",
+      "items": [
+        { "name": "Nasi Goreng Ayam", "price": 45000 },
+        { "name": "Mie Ayam", "price": 48000 },
+        { "name": "Chicken Teriyaki Bowl", "price": 50000 },
+        { "name": "Grilled Chicken with Parmesan Fries", "price": 50000 }
+      ]
+    }
+  ],
+  "gallery": {
+    "title": "Menu yang bikin meja penuh.",
+    "body": "Dari pastry sampai main course, ini beberapa hidangan yang biasa menemani waktu santai di Grounds and Rounds.",
+    "images": [
+      {
+        "src": "/images/main-course-bowls.jpg",
+        "alt": "Tiga mangkok main course dengan nasi goreng, mie ayam, dan chicken teriyaki di atas meja gelap",
+        "caption": "Pilihan main course untuk setelah rally"
+      },
+      {
+        "src": "/images/cireng-smoothie.jpg",
+        "alt": "Cireng goreng renyah dengan saus kecap dan segelas mango banana smoothie berlabel Grounds and Rounds",
+        "caption": "Cireng dan mango banana smoothie"
+      },
+      {
+        "src": "/images/pastry-iced-coffee.jpg",
+        "alt": "Pastry di atas kertas bermotif maskot dan segelas es kopi susu di atas blok batu putih",
+        "caption": "Pastry dan es kopi susu"
+      }
+    ],
+    "video": {
+      "src": "/videos/mie-ayam.mp4",
+      "poster": "/images/video-mie-ayam.jpg",
+      "alt": "Mangkok mie ayam diaduk dengan sumpit di atas meja terrazzo",
+      "caption": "Mie ayam, salah satu pilihan main course"
+    }
+  },
+  "cta": {
+    "title": "Sudah nemu yang mau dipesan?",
+    "body": "Langsung datang ke Grounds and Rounds di Jl. Jombang Raya, Bintaro.",
+    "locationLabel": "Buka lokasi di Google Maps",
+    "whatsappLabel": "Tanya menu via WhatsApp",
+    "note": "Tidak ada order online. Semua pembelian langsung di lokasi."
+  }
+}

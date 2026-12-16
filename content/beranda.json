@@ -1,0 +1,148 @@
+{
+  "seo": {
+    "title": "Grounds and Rounds — Coffee Shop Bintaro",
+    "description": "Grounds and Rounds, coffee shop Bintaro untuk kopi, pastry, camilan, dan main course. Tempat nongkrong santai dan sporty, buka tiap hari 08.00–22.00.",
+    "keywords": [
+      "coffee shop Bintaro",
+      "cafe Bintaro",
+      "tempat nongkrong Bintaro",
+      "Grounds and Rounds",
+      "kopi Bintaro"
+    ]
+  },
+  "hero": {
+    "titleLines": ["Ngopi dulu,", "lanjut rally."],
+    "titleAccentIndex": 1,
+    "subtitle": "Grounds and Rounds adalah cafe Bintaro yang terbuka untuk siapa saja: pemain padel, teman nongkrong, atau yang ingin cari kopi enak. Singgah untuk kopi, pastry, camilan, dan main course.",
+    "primaryCtaLabel": "Ke Lokasi",
+    "secondaryCtaLabel": "Lihat Menu",
+    "image": {
+      "src": "/images/hero-court.jpg",
+      "alt": "Dua gelas kopi dan pastry di atas lapangan padel hijau dengan bola dan raket"
+    }
+  },
+  "heroMascot": {
+    "speech": "Padel dulu atau ngopi dulu? Dua-duanya boleh.",
+    "ariaLabel": "Sapa maskot Grounds and Rounds"
+  },
+  "ticker": {
+    "items": [
+      "COFFEE",
+      "PADEL",
+      "PASTRY",
+      "RALLY",
+      "BINTARO",
+      "MAIN COURSE",
+      "SMOOTHIES"
+    ]
+  },
+  "highlights": {
+    "title": "Dari servis pertama sampai kopi terakhir.",
+    "body": "Grounds and Rounds mengikuti ritme main yang aktif: gampang dipesan, enak dinikmati di tempat, dan praktis dibawa ke pinggir lapangan.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Kopi siap sebelum servis",
+        "text": "Espresso-based, americano, dan non-kopi dengan pilihan hot atau ice. Semua item tersedia setiap jam buka."
+      },
+      {
+        "number": "02",
+        "title": "Ruang tunggu yang betah",
+        "text": "Meja hijau, lantai terrazzo, dan suasana terang bikin jeda antar-set terasa lebih santai."
+      },
+      {
+        "number": "03",
+        "title": "Terbuka untuk siapa saja",
+        "text": "Tanpa harus main padel, siapa pun bisa mampir buat nongkrong, ngobrol, atau jajan pastry."
+      }
+    ]
+  },
+  "rallyStrip": {
+    "title": "Datang, rally, ngopi, ulangi.",
+    "body": "Bola bergulir dari counter sampai meja. Begitu juga ritme harimu di Grounds and Rounds.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Mampir ke counter",
+        "text": "Pesan kopi atau camilan sebelum masuk court."
+      },
+      {
+        "number": "02",
+        "title": "Rally di court",
+        "text": "Istirahat sejenak dari lapangan sebelum lanjut set berikutnya."
+      },
+      {
+        "number": "03",
+        "title": "Duduk dan ngopi",
+        "text": "Lanjut santai di meja hijau sampai puas."
+      }
+    ]
+  },
+  "menuTeaser": {
+    "title": "Dari espresso sampai nasi goreng.",
+    "body": "Sembilan kategori, semuanya tersedia setiap jam buka. Harga ditulis dalam Rupiah, tanpa biaya tambahan.",
+    "categories": [
+      {
+        "categoryId": "freshly-brewed-coffee",
+        "name": "Freshly Brewed Coffee",
+        "tagline": "Anytime you need it",
+        "note": "Latte, americano, dan signature kopi susu dengan pilihan hot atau ice."
+      },
+      {
+        "categoryId": "pastry",
+        "name": "Pastry for Little Joys",
+        "tagline": "Teman nunggu court kosong",
+        "note": "Croissant, pain au chocolat, dan camilan manis-gurih."
+      },
+      {
+        "categoryId": "snacks",
+        "name": "Easy Snacks Between Matches",
+        "tagline": "Cemilan di antara set",
+        "note": "Truffle fries, dimsum, risol, cireng, dan mini wonton."
+      },
+      {
+        "categoryId": "main-course",
+        "name": "Main Course for Proper Hunger",
+        "tagline": "Kalau perut ikut rally",
+        "note": "Nasi goreng, mie ayam, chicken teriyaki bowl, dan grilled chicken."
+      }
+    ],
+    "ctaLabel": "Buka menu lengkap",
+    "priceNote": "Mulai Rp10.000"
+  },
+  "vibe": {
+    "title": "Terrazzo, hijau lime, dan meja warna court.",
+    "body": "Interior Grounds and Rounds terang dan terbuka, dengan sentuhan kayu serta warna hijau yang senada dengan suasana lapangan. Duduk sebentar di sini terasa seperti perpanjangan arena main.",
+    "image": {
+      "src": "/images/table-pastries.jpg",
+      "alt": "Empat orang berbagi meja hijau dengan aneka pastry dan minuman di Grounds and Rounds"
+    },
+    "secondaryImage": {
+      "src": "/images/iced-coffee-pair.jpg",
+      "alt": "Dua gelas kopi dingin Grounds and Rounds dengan logo dan maskot dipegang pengunjung"
+    },
+    "facts": [
+      { "value": "08–22", "label": "Buka setiap hari" },
+      { "value": "Bintaro", "label": "Satu lokasi di Tangerang Selatan" },
+      { "value": "Court-side", "label": "Suasana padel di sekitar" }
+    ]
+  },
+  "location": {
+    "title": "Mampir ke Grounds and Rounds di Bintaro.",
+    "body": "Grounds and Rounds ada di Jl. Jombang Raya No.41A, Pd. Pucung, Kec. Pd. Aren, Tangerang Selatan. Cari rute lewat Google Maps, lalu datang langsung ke counter kami.",
+    "mapsLabel": "Buka rute di Google Maps",
+    "hoursLabel": "08.00–22.00",
+    "note": "Tidak ada order online. Pembelian langsung di lokasi."
+  },
+  "eventTeaser": {
+    "title": "Mau bikin acara atau nonton bareng?",
+    "body": "Halaman Event menampung info acara yang akan datang. Untuk saat ini, request acaramu bisa langsung dikirim lewat WhatsApp.",
+    "ctaLabel": "Lihat halaman Event"
+  },
+  "finalCta": {
+    "title": "Ambil raket, lalu mampir ngopi.",
+    "body": "Grounds and Rounds buka setiap hari, 08.00–22.00, di Jl. Jombang Raya, Bintaro.",
+    "locationLabel": "Ke Lokasi",
+    "whatsappLabel": "Tanya via WhatsApp"
+  }
+}

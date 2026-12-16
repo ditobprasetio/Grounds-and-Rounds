@@ -1,0 +1,46 @@
+{
+  "seo": {
+    "title": "Kebijakan Privasi — Grounds and Rounds",
+    "description": "Kebijakan privasi situs Grounds and Rounds: tanpa form, analytics, atau cookie sendiri; hosting Vercel, embed Google Maps, WhatsApp, dan Instagram.",
+    "keywords": [
+      "kebijakan privasi Grounds and Rounds",
+      "privasi situs Grounds and Rounds",
+      "Grounds and Rounds Bintaro"
+    ]
+  },
+  "hero": {
+    "title": "Kebijakan Privasi",
+    "subtitle": "Ringkasan bagaimana situs Grounds and Rounds menangani data saat kamu mengunjungi halaman atau membuka tautan pihak ketiga."
+  },
+  "sections": [
+    {
+      "title": "Data di situs ini",
+      "paragraphs": [
+        "Situs Grounds and Rounds tidak memiliki form, sistem analytics, atau cookie sendiri. Kami tidak meminta nama, nomor telepon, atau data pribadi lain melalui situs ini."
+      ]
+    },
+    {
+      "title": "Hosting dan log teknis",
+      "paragraphs": [
+        "Situs ini di-hosting di Vercel. Sebagai penyedia hosting, Vercel dapat memproses log teknis seperti alamat IP, jenis browser, dan waktu permintaan untuk menjalankan serta mengamankan layanan, sesuai kebijakan privasi Vercel."
+      ]
+    },
+    {
+      "title": "Peta Google Maps",
+      "paragraphs": [
+        "Halaman Beranda dan Tentang memuat peta dari Google Maps. Saat peta dimuat, browser dapat mengirim data ke Google seperti alamat IP, referer, dan cookie pihak ketiga sesuai kebijakan privasi Google."
+      ]
+    },
+    {
+      "title": "Tautan WhatsApp dan Instagram",
+      "paragraphs": [
+        "Tautan WhatsApp dan Instagram membuka layanan pihak ketiga. Saat kamu membuka atau memakai tautan tersebut, WhatsApp dan Instagram dapat memproses data sesuai kebijakan privasi masing-masing platform. Pesan yang dikirim lewat WhatsApp diproses oleh WhatsApp."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Pertanyaan tentang privasi?",
+    "body": "Hubungi Grounds and Rounds lewat WhatsApp resmi di bawah ini untuk pertanyaan seputar privasi situs ini.",
+    "whatsappLabel": "Chat WhatsApp"
+  }
+}
