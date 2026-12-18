@@ -43,3 +43,6 @@ next-env.d.ts
 # local source assets (bukan aset runtime)
 references-assets/
 !.env.example
+
+# dokumentasi internal (laporan QA, ADR, checklist peluncuran)
+docs/internal/

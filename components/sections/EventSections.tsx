@@ -2,11 +2,11 @@ import Image from "next/image";
 import { ActionLink } from "@/components/ui/ActionLink";
 import {
   ArrowRightIcon,
-  BallIcon,
   MapPinIcon,
   PlusIcon,
   WhatsAppIcon,
 } from "@/components/ui/Icons";
+import { RevealText } from "@/components/ui/RevealText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getEventContent } from "@/lib/content";
 import { buildWhatsAppUrl } from "@/lib/site";
@@ -33,16 +33,21 @@ export function EventHero() {
 
   return (
     <section className="event-hero relative overflow-hidden">
-      <div className="event-hero-ring" aria-hidden="true" />
       <div className="container-shell relative z-10 grid items-center gap-12 pb-14 pt-10 sm:pb-20 sm:pt-14 lg:grid-cols-[1.08fr_0.92fr]">
-        <div data-reveal>
-          <h1 className="display-title text-[clamp(2.7rem,7vw,5.4rem)] text-ink">
-            {hero.title}
+        <div>
+          <h1
+            className="display-title text-[clamp(2.7rem,7vw,5.4rem)] text-ink"
+            data-hero-reveal="text"
+          >
+            <RevealText text={hero.title} />
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          <p
+            className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+            data-hero-reveal="subtitle"
+          >
             {hero.subtitle}
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3" data-hero-reveal="cta">
             <ActionLink
               href={whatsappUrl}
               external
@@ -59,13 +64,17 @@ export function EventHero() {
               {hero.secondaryCtaLabel}
             </ActionLink>
           </div>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-paper px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.06em] text-forest shadow-[3px_3px_0_var(--forest)]">
-            <MapPinIcon className="h-4 w-4" />
-            {hero.note}
+          <p
+            className="mt-5 flex max-w-xl items-start gap-2 text-sm font-medium leading-relaxed text-forest"
+            data-hero-reveal="fade"
+          >
+            <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{hero.note}</span>
           </p>
         </div>
 
-        <div className="event-hero-art" data-reveal aria-hidden="true">          <svg viewBox="0 0 420 420" className="event-court-svg" fill="none">
+        <div className="event-hero-art" data-hero-reveal="visual" aria-hidden="true">
+          <svg viewBox="0 0 420 420" className="event-court-svg" fill="none">
             <rect x="36" y="36" width="348" height="348" rx="34" stroke="var(--forest)" strokeWidth="3" />
             <path d="M210 36v348" stroke="var(--forest)" strokeWidth="3" strokeDasharray="10 12" />
             <path d="M36 150h348M36 270h348" stroke="var(--forest)" strokeWidth="3" opacity="0.5" />
@@ -106,13 +115,17 @@ export function EventsListSection() {
             id="events-list-title"
             title={eventsSectionTitle}
           />
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div
+            className="mt-8 grid gap-5 md:grid-cols-2"
+            data-reveal="stagger-random"
+          >
             {events.map((item, index) => (
               <article
                 key={item.id ?? `${item.title}-${index}`}
-                className="card-hard p-6"
+                className="event-item border-t-2 border-ink pt-5"
+                data-stagger-item
               >
-                <p className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-green">
+                <p className="font-mono text-[13px] font-bold text-green">
                   {item.date}
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-extrabold">{item.title}</h3>
@@ -128,7 +141,7 @@ export function EventsListSection() {
   return (
     <section className="events-list-section pb-12 pt-4 sm:pb-16" aria-labelledby="event-empty-title">
       <div className="container-shell">
-        <div className="event-empty card-hard" data-reveal>
+        <div className="event-empty card-hard" data-reveal="image-reveal">
           <div className="min-w-0">
             <h2
               id="event-empty-title"
@@ -197,22 +210,25 @@ export function EventTypesSection() {
           title={eventTypes.title}
           body={eventTypes.body}
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {eventTypes.items.map((item, index) => (
-            <article key={item.title} className="highlight-card card-hard p-6 sm:p-7">
-              <div className="flex items-center justify-between gap-3">
-                <span className="score-number">{String(index + 1).padStart(2, "0")}</span>
-                <BallIcon className="h-6 w-6 text-green" />
-              </div>
-              <h3 className="mt-5 font-display text-2xl font-extrabold leading-tight">
+        <div
+          className="event-types-list mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2"
+          data-reveal="stagger-random"
+        >
+          {eventTypes.items.map((item) => (
+            <article
+              key={item.title}
+              className="event-type-item"
+              data-stagger-item
+            >
+              <h3 className="font-display text-2xl font-extrabold leading-tight">
                 {item.title}
               </h3>
               <p className="mt-2 leading-relaxed text-muted">{item.text}</p>
             </article>
           ))}
         </div>
-        <p className="mt-6 flex items-start gap-2 rounded-2xl border-2 border-ink bg-paper px-4 py-3 text-sm font-medium text-forest shadow-[4px_4px_0_var(--forest)]">
-          <span className="mt-1 inline-block h-2.5 w-2.5 shrink-0 rounded-full border-2 border-ink bg-lime" />
+        <p className="event-types-note">
+          <span className="mt-1.5 inline-block h-2.5 w-2.5 shrink-0 rounded-full border-2 border-ink bg-lime" />
           <span>{eventTypes.note}</span>
         </p>
       </div>
@@ -230,9 +246,13 @@ export function EventFaqSection() {
           <SectionHeading id="faq-title" title={faq.title} />
         </div>
 
-        <div className="space-y-4">
+        <div className="faq-list" data-reveal="stagger-random">
           {faq.items.map((item) => (
-            <details key={item.question} className="faq-item">
+            <details
+              key={item.question}
+              className="faq-item"
+              data-stagger-item
+            >
               <summary>
                 <span className="faq-question">{item.question}</span>
                 <span className="faq-icon" aria-hidden="true">

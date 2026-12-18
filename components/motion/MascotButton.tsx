@@ -34,7 +34,7 @@ export function MascotButton({ speech, ariaLabel }: MascotButtonProps) {
   }
 
   return (
-    <div className="hero-mascot">
+    <div className="hero-mascot" data-hero-reveal="mascot">
       <p className="mascot-bubble">{speech}</p>
       <button
         ref={buttonRef}

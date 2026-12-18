@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { AmbientVideo } from "@/components/motion/AmbientVideo";
 import {
-  BallIcon,
   ClockIcon,
   HotIceIcon,
   PriceTagIcon,
 } from "@/components/ui/Icons";
+import { RevealText } from "@/components/ui/RevealText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getMenuContent } from "@/lib/content";
 import { formatRupiah } from "@/lib/site";
@@ -17,18 +17,23 @@ export function MenuHero() {
 
   return (
     <section className="menu-hero relative overflow-hidden">
-      <div className="menu-hero-ring" aria-hidden="true" />
       <div className="container-shell relative z-10 grid items-center gap-10 pb-12 pt-10 sm:pb-16 sm:pt-14 lg:grid-cols-[1.1fr_0.9fr]">
-        <div data-reveal>
-          <h1 className="display-title text-[clamp(2.5rem,6.5vw,4.9rem)] text-ink">
-            {hero.title}
+        <div>
+          <h1
+            className="display-title text-[clamp(2.5rem,6.5vw,4.9rem)] text-ink"
+            data-hero-reveal="text"
+          >
+            <RevealText text={hero.title} />
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          <p
+            className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+            data-hero-reveal="subtitle"
+          >
             {hero.subtitle}
           </p>
         </div>
 
-        <div className="menu-hero-visual" data-reveal>
+        <div className="menu-hero-visual" data-hero-reveal="visual">
           <div className="photo-frame menu-hero-frame">
             <Image
               src={hero.image.src}
@@ -36,7 +41,8 @@ export function MenuHero() {
               fill
               preload
               fetchPriority="high"
-              sizes="(min-width: 1024px) 420px, 92vw"
+              quality={65}
+              sizes="(min-width: 1024px) 420px, 86vw"
               className="object-cover"
             />
           </div>
@@ -94,7 +100,11 @@ export function MenuGallery() {
         />
         <div className="visual-grid mt-10">
           {gallery.images.map((image) => (
-            <figure key={image.src} className="media-card">
+            <figure
+              key={image.src}
+              className="media-card"
+              data-reveal="image-reveal"
+            >
               <div className="media-frame">
                 <Image
                   src={image.src}
@@ -107,7 +117,7 @@ export function MenuGallery() {
               <figcaption className="media-caption">{image.caption}</figcaption>
             </figure>
           ))}
-          <figure className="media-card">
+          <figure className="media-card" data-reveal="image-reveal">
             <div className="media-frame">
               <AmbientVideo
                 src={gallery.video.src}
@@ -130,20 +140,20 @@ export function MenuList() {
   return (
     <section className="menu-list-section pb-16 pt-8 sm:pb-24 sm:pt-10">
       <div className="container-shell">
-        <ul className="menu-notes" data-reveal>
-          <li className="menu-note">
+        <ul className="menu-notes" data-reveal="stagger-random">
+          <li className="menu-note" data-stagger-item>
             <span className="menu-note-icon" aria-hidden="true">
               <ClockIcon className="h-4 w-4" />
             </span>
             <p>{hero.allDayNote}</p>
           </li>
-          <li className="menu-note">
+          <li className="menu-note" data-stagger-item>
             <span className="menu-note-icon" aria-hidden="true">
               <PriceTagIcon className="h-4 w-4" />
             </span>
             <p>{hero.priceNote}</p>
           </li>
-          <li className="menu-note">
+          <li className="menu-note" data-stagger-item>
             <span className="menu-note-icon" aria-hidden="true">
               <HotIceIcon className="h-4 w-4" />
             </span>
@@ -160,8 +170,12 @@ export function MenuList() {
                 id={category.id}
                 className={`menu-category ${dark ? "md:col-span-2" : ""}`}
                 data-tone={category.tone ?? "light"}
+                data-reveal="stagger-random"
               >
-                <header className="flex items-start justify-between gap-4">
+                <header
+                  className="flex items-start justify-between gap-4"
+                  data-stagger-item
+                >
                   <div className="flex min-w-0 items-start gap-3">
                     <span className="score-number shrink-0">
                       {String(index + 1).padStart(2, "0")}
@@ -171,24 +185,21 @@ export function MenuList() {
                         {category.name}
                       </h2>
                       {category.tagline ? (
-                        <p
-                          className={`mt-1.5 font-mono text-xs font-bold uppercase tracking-[0.08em] ${
-                            dark ? "text-lime" : "text-green"
-                          }`}
-                        >
+                        <p className="menu-category-tagline">
                           {category.tagline}
                         </p>
                       ) : null}
                     </div>
                   </div>
-                  <BallIcon
-                    className={`mt-1 h-7 w-7 shrink-0 ${dark ? "text-lime" : "text-green"}`}
-                  />
                 </header>
 
                 <ul className="mt-5">
                   {category.items.map((item) => (
-                    <li key={`${category.id}-${item.name}`} className="menu-item">
+                    <li
+                      key={`${category.id}-${item.name}`}
+                      className="menu-item"
+                      data-stagger-item
+                    >
                       <span className="menu-item-name">{item.name}</span>
                       <ItemPrices item={item} />
                     </li>
