@@ -72,7 +72,7 @@ content/      Konten JSON yang bisa diedit
 lib/          Helper konten dan metadata
 types/        Definisi tipe konten
 public/       Aset runtime (gambar, favicon, media)
-docs/         Spesifikasi, desain, SEO, dan laporan QA
+docs/         Spesifikasi dan desain
 ```
 
 `references-assets/` berisi aset sumber lokal dan di-ignore dari git (repo ini public). Aset yang dipakai situs saat runtime ada di `public/`.
@@ -80,6 +80,5 @@ docs/         Spesifikasi, desain, SEO, dan laporan QA
 ## Dokumen terkait
 
 - [Spesifikasi produk](docs/specs/SPEC-grounds-and-rounds.md)
+- [Spesifikasi revamp & motion](docs/specs/SPEC-revamp-design.md)
 - [Desain](docs/design/grounds-and-rounds-spec.md)
-- [Checklist SEO peluncuran](docs/seo/launch-checklist.md)
-- [Laporan QA](docs/qa/report.md)

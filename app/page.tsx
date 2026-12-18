@@ -8,6 +8,7 @@ import { LocationSection } from "@/components/sections/LocationSection";
 import { MenuTeaserSection } from "@/components/sections/MenuTeaserSection";
 import { VibeSection } from "@/components/sections/VibeSection";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { PageHydrationSignal } from "@/components/motion/PageHydrationSignal";
 import { Ticker } from "@/components/ui/Ticker";
 import { getBerandaContent } from "@/lib/content";
 import {
@@ -60,6 +61,7 @@ export default function HomePage() {
             external: true,
           }}
         />
+              <PageHydrationSignal />
       </main>
       <JsonLd data={getBusinessJsonLd()} />
     </>

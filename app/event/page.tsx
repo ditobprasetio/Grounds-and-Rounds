@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHydrationSignal } from "@/components/motion/PageHydrationSignal";
 import { CtaBand } from "@/components/sections/CtaBand";
 import {
   EventFaqSection,
@@ -37,6 +38,7 @@ export default function EventPage() {
           external: true,
         }}
       />
-    </main>
+            <PageHydrationSignal />
+      </main>
   );
 }

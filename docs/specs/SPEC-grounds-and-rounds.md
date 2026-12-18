@@ -99,12 +99,12 @@ types/
 public/
   images/                 → Aset visual hasil optimasi dari references-assets + OG cover
 docs/
-  specs/                  → Spec ini
+  specs/                  → Spec produk dan spec motion/visual delta
   design/grounds-and-rounds-spec.md → Arah visual, token, dan motion spec
-  seo/launch-checklist.md → Checklist peluncuran dan draf Google Business Profile
-  qa/report.md            → Laporan verifikasi QA
 references-assets/        → Sumber aset asli lokal, tidak diubah, di-ignore dari git
 ```
+
+Catatan publikasi: checklist peluncuran, laporan QA, dan catatan proses internal lain disimpan di luar repo publik; repo hanya memuat kode, aset runtime, dan dokumentasi produk/desain.
 
 Aturan struktur:
 
@@ -234,7 +234,7 @@ Motion dan animasi:
 - JSON-LD tipe `CafeOrCoffeeShop` atau `LocalBusiness` di Beranda/Tentang: nama, alternateName, deskripsi, logo, alamat, geo, jam buka, URL, `sameAs` Instagram, `hasMenu` ke `/menu`, `priceRange`, `hasMap`, `areaServed`, `currenciesAccepted`. Nilai yang bisa berubah diambil dari `content/site.json`.
 - Menu dirender sebagai teks HTML, bukan gambar saja, supaya bisa diindeks.
 - Structured data harus valid dan tidak memuat klaim/rating palsu.
-- Dokumen `docs/seo/launch-checklist.md` berisi langkah peluncuran dan draf Google Business Profile: nama, kategori, deskripsi, jam buka, alamat, nomor telepon/WhatsApp, foto, dan link situs. Pembuatan profil dilakukan manual oleh pemilik.
+- Konten Google Business Profile mengikuti fakta bisnis di situs: nama, kategori, deskripsi, jam buka, alamat, nomor telepon/WhatsApp, foto, dan link situs. Pembuatan profil dilakukan manual oleh pemilik.
 
 ## Code Style
 
@@ -287,7 +287,7 @@ Motion dan animasi:
 9. Security headers terkirim di semua route (termasuk 404) dan `X-Powered-By` tidak ada. Validasi URL/koordinat/WhatsApp di `lib/site.ts` menolak input JSON berbahaya; tidak ada secret/dependency baru.
 10. Target Lighthouse mobile setelah deploy: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO 100.
 11. Ada minimal tiga momen motion khas dan satu signature motion yang terasa playful/sporty, dengan fallback `prefers-reduced-motion` yang tetap menampilkan seluruh konten. Ticker adaptif seamless di 1440px sampai 3440px. Detail tercatat di `docs/design/grounds-and-rounds-spec.md`.
-12. `docs/seo/launch-checklist.md` berisi checklist peluncuran dan draf Google Business Profile siap dipakai pemilik; `docs/qa/report.md` mencerminkan verifikasi final 5 halaman + 404.
+12. Verifikasi final dan checklist peluncuran dicatat internal di luar repo publik; repo publik hanya memuat kode, aset runtime, dan dokumentasi produk/desain.
 13. Tidak ada backend, form, analytics, dependency baru, mention nama venue lain, eyebrow/kicker, atau perubahan di `references-assets/`.
 
 ## Asumsi

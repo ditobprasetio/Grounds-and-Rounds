@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { RevealText } from "@/components/ui/RevealText";
 
 type RallyStep = {
   number: string;
@@ -132,19 +133,25 @@ export function RallyTrack({ title, body, steps }: RallyTrackProps) {
 
   return (
     <section className="rally-section section-pad on-dark relative overflow-hidden">
-      <div className="rally-glow" aria-hidden="true" />
       <div className="container-shell relative z-10">
-        <div className="max-w-2xl" data-reveal>
-          <h2 className="display-title text-[clamp(2.2rem,5.5vw,4.2rem)] text-paper">
-            {title}
+        <div className="max-w-2xl">
+          <h2
+            className="display-title text-[clamp(2.2rem,5.5vw,4.2rem)] text-paper"
+            data-reveal="text-reveal"
+          >
+            <RevealText text={title} />
           </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/80 sm:text-lg">
+          <p
+            className="mt-4 max-w-xl text-base leading-relaxed text-paper/80 sm:text-lg"
+            data-reveal="fade-rise"
+            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+          >
             {body}
           </p>
         </div>
 
         <div ref={courtRef} className="rally-court mt-10">
-          <div className="rally-line" aria-hidden="true">
+          <div className="rally-line" aria-hidden="true" data-reveal="fade-rise">
             <span className="rally-net" />
             <span className="rally-line-fill" />
           </div>
@@ -152,7 +159,7 @@ export function RallyTrack({ title, body, steps }: RallyTrackProps) {
             <RallyBall />
           </div>
 
-          <ol className="rally-steps">
+          <ol className="rally-steps" data-reveal="stagger-random">
             {steps.map((step, index) => (
               <li
                 key={step.number}
@@ -161,6 +168,7 @@ export function RallyTrack({ title, body, steps }: RallyTrackProps) {
                 }}
                 className="rally-step"
                 data-active="false"
+                data-stagger-item
               >
                 <span className="score-number">{step.number}</span>
                 <h3 className="mt-4 font-display text-xl font-extrabold leading-tight text-paper sm:text-2xl">

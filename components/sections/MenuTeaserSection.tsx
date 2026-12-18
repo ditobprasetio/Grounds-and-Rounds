@@ -21,8 +21,8 @@ export function MenuTeaserSection() {
           />
           <div
             className="mt-6 flex flex-wrap items-center gap-3"
-            data-reveal
-            style={{ "--reveal-delay": "120ms" } as React.CSSProperties}
+            data-reveal="fade-rise"
+            style={{ "--reveal-delay": "110ms" } as React.CSSProperties}
           >
             <ActionLink
               href="/menu"
@@ -31,27 +31,22 @@ export function MenuTeaserSection() {
             >
               {menuTeaser.ctaLabel}
             </ActionLink>
-            <span className="sticker">{menuTeaser.priceNote}</span>
+            <p className="price-note">{menuTeaser.priceNote}</p>
           </div>
         </div>
 
-        <ul className="menu-teaser-list">
-          {menuTeaser.categories.map((category, index) => (
-            <li key={category.categoryId}>
+        <ul className="menu-teaser-list" data-reveal="stagger-random">
+          {menuTeaser.categories.map((category) => (
+            <li key={category.categoryId} data-stagger-item>
               <Link
                 href={`/menu#${category.categoryId}`}
                 className="menu-teaser-row"
               >
-                <span className="menu-teaser-index">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 <span className="min-w-0">
                   <span className="block font-display text-xl font-extrabold leading-tight sm:text-2xl">
                     {category.name}
                   </span>
-                  <span className="mt-1 block font-mono text-xs font-bold uppercase tracking-[0.06em] text-green">
-                    {category.tagline}
-                  </span>
+                  <span className="menu-teaser-tagline">{category.tagline}</span>
                   <span className="mt-2 block text-sm leading-relaxed text-muted sm:text-base">
                     {category.note}
                   </span>

@@ -6,6 +6,7 @@ import {
   MapPinIcon,
   WhatsAppIcon,
 } from "@/components/ui/Icons";
+import { RevealText } from "@/components/ui/RevealText";
 import { getBerandaContent, getSiteContent } from "@/lib/content";
 import { getDefaultWhatsAppUrl, getFullAddress, getMapsUrl } from "@/lib/site";
 
@@ -22,20 +23,28 @@ export function LocationSection() {
       className="location-section on-dark section-pad relative overflow-hidden"
       aria-labelledby="location-title"
     >
-      <div className="location-sun" aria-hidden="true" />
       <div className="container-shell relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-        <div data-reveal>
+        <div>
           <h2
             id="location-title"
             className="display-title text-[clamp(2.2rem,5vw,3.9rem)] text-paper"
+            data-reveal="text-reveal"
           >
-            {location.title}
+            <RevealText text={location.title} />
           </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/80 sm:text-lg">
+          <p
+            className="mt-4 max-w-xl text-base leading-relaxed text-paper/80 sm:text-lg"
+            data-reveal="fade-rise"
+            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+          >
             {location.body}
           </p>
 
-          <div className="mt-7 space-y-3 text-paper">
+          <div
+            className="mt-7 space-y-3 text-paper"
+            data-reveal="fade-rise"
+            style={{ "--reveal-delay": "130ms" } as React.CSSProperties}
+          >
             <p className="flex gap-3">
               <MapPinIcon className="mt-1 h-5 w-5 shrink-0 text-lime" />
               <span>{fullAddress}</span>
@@ -48,7 +57,11 @@ export function LocationSection() {
             </p>
           </div>
 
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div
+            className="mt-7 flex flex-wrap gap-3"
+            data-reveal="fade-rise"
+            style={{ "--reveal-delay": "180ms" } as React.CSSProperties}
+          >
             <ActionLink
               href={mapsUrl}
               external
@@ -66,12 +79,12 @@ export function LocationSection() {
               {site.footer.whatsappCta}
             </ActionLink>
           </div>
-          <p className="mt-4 font-mono text-xs font-bold uppercase tracking-[0.08em] text-lime">
+          <p className="mt-4 text-[13px] font-semibold leading-relaxed text-lime">
             {location.note}
           </p>
         </div>
 
-        <div className="min-w-0" data-reveal>
+        <div className="min-w-0" data-reveal="image-reveal">
           <GoogleMapEmbed />
         </div>
       </div>

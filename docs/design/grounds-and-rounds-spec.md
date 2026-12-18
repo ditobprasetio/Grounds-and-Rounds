@@ -4,6 +4,265 @@ Dokumen ini mencatat arah visual, token, komponen, dan spesifikasi motion situs
 Grounds and Rounds. Sumber kebenaran konten tetap `docs/specs/SPEC-grounds-and-rounds.md`
 dan tujuh file JSON di `content/` (site, beranda, menu, tentang, event, privasi, not-found).
 
+## 0. Status Final — Revisi 4 (18 Desember 2026)
+
+Revisi 4 mempertahankan desain baseline pra-revamp `df61120`, preloader bounce,
+dan wordmark footer, lalu menambahkan Motion Reveal System serta pengurangan
+elemen visual AI-slop. Dependency motion tetap hanya **`gsap`** (`^3.15.1`);
+tidak ada Lenis, ScrollTrigger, Three.js, Hairline, atau dependency baru.
+
+### Motion Reveal System final
+
+- **Preloader → hero (`components/preloader/Preloader.tsx` + inline boot script di `app/layout.tsx`):**
+  - Kunjungan pertama: inline script kecil di awal `<body>` (sebelum header/hero)
+    memeriksa `sessionStorage` dan `prefers-reduced-motion`, lalu memasang
+    `html[data-hero-hold="true"]` dan `html[data-boot-cover="true"]` sebelum
+    paint. Karena script mengubah atribut root `<html>` sebelum hidrasi, elemen
+    `<html>` di `app/layout.tsx` memakai `suppressHydrationWarning` (pola resmi
+    React/Next untuk pre-hydration root attribute seperti theme/boot cover) agar
+    tidak memicu hydration mismatch di development; atribut dinamis ini tetap
+    dibersihkan fail-safe dan tidak di-suppress pada elemen lain. Inisialisasi
+    DOM `ScrollReveal` (state reveal, wrapper baris, stagger order) ditunda
+    sampai sinyal `site:page-hydrated` dari `PageHydrationSignal` di dalam page
+    (fail-safe 1,5 dtk), sehingga mutasi atribut tidak pernah berjalan sebelum
+    React selesai memvalidasi hidrasi server; navigasi client-side berikutnya
+    tetap memakai layout effect sinkron.
+    `html[data-boot-cover="true"]::before` adalah boot cover fixed
+    full-screen (`z-index: 300`, latar forest + radial lime yang sama dengan
+    `.preloader-backdrop`) dan `body { visibility: hidden; }` sehingga header,
+    hero, dan konten lain tidak terlihat sepersepsinya pun sebelum overlay React
+    aktif. Saat Preloader aktif, `data-boot-cover` dilepas sinkron (overlay sudah
+    ter-commit) sehingga transisi boot→overlay hanya mengganti latar identik.
+    Elemen `[data-hero-reveal]` ditahan opacity 0 selama overlay pekat;
+    SSR/repeat/no-JS/reduced-motion tidak mendapat state hidden. Fail-safe
+    inline: bila tidak ada `.preloader` dalam 3 dtk (hidrasi gagal) hold + boot
+    dibersihkan; pengaman akhir 6,5 dtk; cleanup preloader tidak lagi memuat
+    cabang mati `if (!finished)`.
+  - Logo bounce (squash/stretch + bayangan), wordmark mask, exit 3,9–4,4 dtk.
+    Pendaratan logo dihitung dari `getBoundingClientRect()` logo vs
+    `.site-header .brand-mark`; kontak rect akhir terukur `dx=0, dy=0, dw=0`
+    (logo 40 px = brand-mark 40 px). Wordmark turun keluar mask, backdrop
+    memudar.
+  - Saat selesai (sekitar 4,4 dtk) Preloader meng-unmount overlay, unlock scroll,
+    dan mengirim event `site:preloader-done` pada macrotask berikutnya. Total
+    hero intro selesai ~5,06 dtk dari mount (~5,2 dtk dari navigasi).
+  - Fail-safe 4,8 dtk; reduced-motion skip total; no-JS tidak merender overlay;
+    `sessionStorage` sekali per session; cleanup GSAP context/timeline/listener.
+- **Hero reveal (`components/motion/ScrollReveal.tsx`):** GSAP timeline setelah
+  event preloader dengan urutan: garis court/latar halus → headline per baris
+  (`translateY(110%) → 0`) → sweep lime kata aksen (`background-size`) →
+  subtitle → CTA → foto/visual → badge orbit → kartu skor → maskot. Durasi
+  total ~0,65 dtk. Hero di halaman Menu/Tentang/Event/Privasi memakai word mask
+  `RevealText`; 404 memakai fade panel.
+- **Scroll reveal (`ScrollReveal.tsx` + CSS):** IntersectionObserver sekali
+  (`threshold 0.12`, `rootMargin: 0 0 -17% 0`), elemen di atas fold tidak di-arm.
+  **Navigasi client-side:** layout effect sinkron mereset `data-reveal-state`
+  pada semua elemen aktif (`getClientRects().length > 0`, sehingga DOM route
+  lama yang disembunyikan Activity tidak ikut), memposisikan halaman baru ke
+  atas secara instan (`window.scrollTo(0, 0)`; CSS global
+  `scroll-behavior: auto`) atau ke target hash dengan `scroll-margin-top` bila
+  ada hash, baru meng-arm elemen di bawah 84% viewport. Back/forward (`popstate`)
+  tidak dipaksa ke atas agar scroll restoration browser tetap mungkin.
+  `prepareStaggerGroup` dijalankan ulang tiap arm; elemen viewport saat ini
+  menjadi `done` (langsung terlihat), elemen bawah fold `armed` dan replay saat
+  kembali ke route yang sama. Footer persisten ikut di-reset/arm tiap route.
+  Anchor same-page memakai handler klik smooth `window.scrollTo({behavior:
+  "smooth"})` (reduced-motion native instan); route hash `/menu#...` tetap
+  mendarat di target.
+  Trigger lebih dekat: `rootMargin: "0px 0px -17% 0px"` (viewport efektif
+  berhenti di ~83% tinggi) dan batas arming `rect.top > 0.84 * innerHeight`;
+  elemen di sekitar/atas fold tidak di-arm. Varian dan durasi final:
+  `fade-rise` (opacity + translateY 22 px, **0,86 dtk**), `text-reveal`
+  (**per baris literal** di dalam mask `.line-mask > .line-inner`; `RevealText`
+  merender teks utuh sebagai `span[data-line-reveal]`, lalu `ScrollReveal`
+  mengukur posisi kata via `Range` setelah mount/font siap/resize dan membungkus
+  tiap baris visual menjadi mask; bukan per huruf, tidak menduplikasi teks, body
+  copy tidak di-split; durasi **0,9 dtk**, stagger **85 ms/baris**), 
+  `stagger-random` (urutan deterministik `[0,3,1,4,2,5,6,7]`, delay **55 ms/item**,
+  durasi **0,7 dtk**, maks 6 item per grup, total ~1,03 dtk), `image-reveal`
+  (opacity + scale 1,035→1, **0,9 dtk**), dan `wordmark` (inner footer naik dari
+  mask, **1,0 dtk** + delay 80 ms).
+  Penerapan: Beranda (highlights, Rally steps/line, menu teaser, vibe, location,
+  event teaser, CTA), Menu (notes, kategori per viewport, daftar item, galeri,
+  video), Tentang (story/quote, galeri, video, fasilitas, lokasi, CTA), Event
+  (empty state, jenis acara, FAQ, CTA), Privasi (heading/section ringan), 404
+  (fade playful).
+- **Navigasi (`components/layout/HeaderNav.tsx`):** indikator desktop
+  (`translate3d` + `scaleX`, 380 ms) diukur dari link aktif; initial load/resize
+  snap tanpa terbang; mobile indicator vertikal 320 ms, behavior panel baseline
+  (Escape/klik luar) tetap. `aria-current`, fokus, dan kontras tetap.
+- **Tombol/CTA:** hover baseline (angkat + shadow + ikon geser/rotasi), press
+  `scale(0.97)` + translate, focus ring 3 px.
+- **Route transition (`components/motion/PageEnter.tsx`):** wrapper enter-only
+  230 ms (opacity + translateY 8 px) saat `pathname` berubah; tanpa fase exit,
+  tanpa preloader, reduced-motion skip, konten SSR selalu ada.
+- **Footer reveal (`SiteFooter.tsx`):** kolom footer `stagger-random` (4 item)
+  lalu wordmark membesar dari mask `.footer-mega-inner` (~0,9 dtk). Back-to-top
+  menuju `#konten` sehingga kembali ke `scrollY 0` (bukan berhenti di offset
+  sticky header).
+- **Reduced motion/no-JS:** semua animasi, transform reveal, indikator, dan hold
+  hero dipaksa final; preloader tidak tampil; tanpa JS tidak ada overlay/state
+  hidden; axe 0.
+
+### Anti-Slop Visual final
+
+- Kartu border + hard shadow dipertahankan hanya pada hero score/foto, 3
+  highlight Beranda, feature card gelap kategori Main Course di Menu, dan
+  empty-state Event.
+- FAQ, jenis acara, fasilitas, kategori menu non-Main-Course, notes Menu,
+  info lokasi, dan section Privasi memakai layout terbuka dengan garis/leader
+  tanpa kotak/shadow.
+- Ikon/nomor dekoratif dihapus dari highlights, jenis acara, fasilitas, dan
+  header kategori Menu; nomor hanya tersisa di Rally steps dan kategori Menu.
+  Ikon/panah dipertahankan untuk aksi/link nyata dan catatan kecil.
+- Pill/badge dikurangi: harga Menu tetap pill, note menjadi baris teks tenang
+  dengan ikon/pemisah, `priceNote` menjadi teks bergaris bawah lime.
+- Glow/blob/ring/gradasi generik dihapus (ring menu/event, blob tentang, sun
+  location, ring CTA/event teaser, glow 404, `.rally-glow` beserta CSS mati
+  dekorasi terkait); hero memakai latar krem + garis
+  court, Menu memakai tekstur halftone tipis, 404 memakai garis court tipis,
+  maskot Event mempertahankan frame padel-racket baseline: `event-hero-blob`
+  radius `999px 999px 999px 60px` + shadow `10px 10px 0 ink`; `event-teaser-blob`
+  radius `999px 999px 999px 32px` + shadow `8px 8px 0 ink`.
+- Caption foto (Menu/Tentang) menjadi DM Sans 13 px sentence case tanpa uppercase
+  mono; heading footer/info/label memakai DM Sans sentence case; mono uppercase
+  dibatasi untuk harga/status/index tertentu.
+- Foto non-hero memakai frame lebih ringan (tanpa hard shadow), sementara hero
+  photo utama tetap memiliki aksen shadow tegas. Palet krem–lime–forest–ink,
+  Bricolage/DM Sans/Space Mono, maskot, bubble, ticker, dan bahasa Indonesia
+  santai dipertahankan.
+
+### Hasil verifikasi final
+
+- `npm run lint`, `npx tsc --noEmit`, `npm run build`: lulus.
+- Preloader first visit: durasi terukur **4381–4416 ms**; hero reveal selesai
+  **~5028–5060 ms** dari mount. Anti-flash time-series: sampel pertama 25 ms
+  sudah `data-boot-cover="true"`, `data-hero-hold="true"`, `body visibility:
+  hidden`, pseudo `::before` content `""` z-index 300, hero opacity 0, header
+  tidak terlihat (overlay belum ada); transisi boot→overlay pada ~124 ms
+  memiliki overlay sudah true dan body visible (tidak ada frame kosong); paint
+  ~128 ms; LCP observer Playwright **4680 ms** (sesuai tradeoff >4,4 dtk); no
+  page error; selama overlay hold true dan hero opacity 0; akhirnya opacity 1,
+  hold hilang; pendaratan logo `dx=0, dy=0, dw=0` (40 px vs 40 px); reload dan
+  navigasi internal tidak menampilkan overlay; reduced-motion dan no-JS aman.
+- Heading per baris: di 1440 `#highlights-title` menjadi 2 `.line-mask >
+  .line-inner` ("Dari servis pertama sampai" / "kopi terakhir."), di 360 menjadi
+  3 baris; seluruh `[data-line-reveal]` punya mask/inner, `textContent` sama
+  dengan teks asli (`data-line-text`), 1 `h1`/1 heading duplikat 0, overflow 0.
+- Scroll reveal timing/trigger terukur: heading `#highlights-title` tetap
+  `armed` pada top 774 px (86% vh) dan 738 px (82% vh), baru `visible` pada
+  684 px (76% vh); durasi animasi terukur line 900 ms, stagger item 700 ms,
+  fade-rise 860 ms (+delay 90 ms), image-reveal 900 ms, wordmark 1000 ms
+  (+delay 80 ms); setelah scroll penuh 0 armed, 0 hidden reveal/stagger/image.
+- Navigasi client-side (Playwright, skip preloader): Menu→Tentang→Menu saat
+  halaman sebelumnya di-scroll menghasilkan `scrollY 0` instan (`maxY 0` pada
+  semua sampel), `belowFoldVisible 0`, `visible 0`, semua elemen bawah fold
+  `armed` (Menu 20 armed, Tentang 24 armed + 2 done), footer `armed`, tanpa
+  `massVisible`; saat di-scroll reveal kembali `visible` dan tidak ada hidden.
+  Direct load `/menu` & `/tentang`: 20/24 armed, 0 visible, setelah scroll penuh
+  0 armed/0 hidden. Route hash `/menu#freshly-brewed-coffee` dan direct
+  `/menu#tea` mendarat di target top 180 px; same-page chip `#non-coffee` top
+  180 + active benar (9/9 chip), Event `#jenis-event` top 110, back-to-top
+  `scrollY 0`.
+- Frame maskot: computed home `event-teaser-blob` radius
+  `999px 999px 999px 32px`, shadow `8px 8px 0 ink`; event `event-hero-blob`
+  radius `999px 999px 999px 60px`, shadow `10px 10px 0 ink`. `.rally-glow` 0.
+  Anchor/scroll-spy Menu 9/9 benar, back-to-top `scrollY 0`, indikator
+  desktop/mobile sejajar, footer reveal dan wordmark tampil.
+- Browser matrix 6 route × 360/768/1440/2560: overflow 0, 0 error console/page,
+  seluruh reveal aktif setelah scroll, 0 elemen tersembunyi.
+- Axe-core 6 route × desktop/mobile: **0 violation**.
+- Lighthouse mobile lokal first visit (preloader + hero reveal aktif):
+  - `/`: Performance 97, Accessibility 100, Best Practices 100, SEO 100,
+    LCP tersimulasi 2,5 dtk, TBT 20 ms, CLS 0, FCP 0,9 dtk (`observedLCP` trace
+    Lighthouse 145 ms — trace berhenti sebelum hero reveal dan menangkap kandidat
+    overlay/boot; LCP observer nyata Playwright 4,68 dtk).
+  - `/menu`: Performance 97, Accessibility 100, Best Practices 100, SEO 100,
+    LCP tersimulasi 2,6 dtk, TBT 30 ms, CLS 0, FCP 0,9 dtk (`observedLCP` 166 ms
+    dengan catatan trace yang sama).
+- Repeat visit Lighthouse lokal:
+  - Cold cache + sessionStorage seeded via CDP: `/` 98/100/100/100 LCP 2,3 dtk,
+    TBT 10 ms, CLS 0; `/menu` 97/100/100/100 LCP 2,6 dtk, TBT 20 ms, CLS 0
+    (fluktuasi cold cache; quality gate hangat di bawah).
+  - Warm persistent profile run 2: `/` 100/100/100/100 LCP 0,7 dtk, TBT 0 ms,
+    CLS 0; `/menu` 100/100/100/100 LCP 0,7 dtk, TBT 0 ms, CLS 0.
+- Optimasi performa non-visual: poster video `public/images/video-*.jpg`
+  dioptimasi, gambar hero memakai `quality={65}` dan `sizes 86vw` (layout/foto
+  tetap sama).
+
+## 0. Status Final — Revisi 3 (18 Desember 2026)
+
+Revisi 3 mengembalikan seluruh desain halaman, layout, warna, tipografi, ornamen,
+foto, interaksi, dan motion ke baseline pra-revamp (`df61120`). Dari eksperimen
+revamp, hanya dua hal yang dipertahankan:
+
+1. **Preloader baru** (`components/preloader/Preloader.tsx`, client-only).
+2. **Wordmark footer** `Grounds and Rounds` di bawah footer lama
+   (`components/layout/SiteFooter.tsx`, kelas `.footer-mega`).
+
+Yang dihapus total dari kode dan dependency: `three`, `@types/three`,
+`@lucasmarkes/hairline`, `lenis`, scene WebGL, Hairline, `ParallaxGroup`,
+`SmoothScroll`, `RouteTransition`, `RallySection`, preloader coin/tagline, dan
+perubahan visual revamp lain. Dependency motion final hanya **`gsap`** (`^3.15.1`)
+untuk timeline preloader; situs tidak memakai ScrollTrigger, pin/scrub, atau
+smooth scroll tambahan. Motion situs kembali ke baseline (CSS animation,
+transition, Web Animations API, `IntersectionObserver`).
+
+### Preloader final
+
+- Overlay full-screen `position: fixed`, `z-index: 200` (di atas header sticky),
+  latar forest dengan palet lama krem/lime/forest/ink. Tidak ada tagline atau teks
+  marketing tambahan; status aksesibel `role="status"` + teks sr-only
+  "Memuat halaman Grounds and Rounds".
+- Sekali per browser session (`sessionStorage` key `gr-preloader-seen`). Reload
+  dalam session sama dan navigasi internal tidak memunculkan overlay. Jika
+  `sessionStorage` gagal, preloader tetap jalan sekali untuk dokumen tersebut.
+- Logo/maskot (`logo-mark.png`) memantul vertikal seperti bola padel dengan
+  squash-and-stretch dan bayangan lantai yang mengikuti tinggi pantulan
+  (GSAP timeline di `Preloader.tsx`). Tidak ada coin spin, ring, orbit, atau
+  ornamen court.
+- Wordmark `Grounds and Rounds` muncul dari mask clip (translate Y) berwarna lime
+  dengan hard shadow ink; tetap statis setelah reveal.
+- Total koreografi **~4,4 detik** (pantulan selesai ~3,64 dtk; exit mulai 3,9 dtk;
+  selesai 4,4 dtk). Fail-safe timer `4800 ms` memaksa unmount dan melepas scroll
+  lock bila timeline gagal/tertunda.
+- Exit: logo mengecil dan terbang ke posisi nyata `.site-header .brand-mark`
+  (diukur via `getBoundingClientRect`, `transform-origin: top left`, scale
+  rasio lebar), wordmark turun keluar dari mask/ter-clip, backdrop forest
+  memudar halus menampilkan hero. Overlay di-unmount setelah selesai sehingga logo
+  header asli terlihat di posisi yang sama.
+- Scroll lock hanya saat overlay tampil (`html`/`body` overflow hidden,
+  `data-scroll-locked="true"`, event `site:scroll-lock`), dilepas di `finish` dan
+  cleanup. Tidak memindahkan fokus paksa.
+- `prefers-reduced-motion: reduce`: preloader dilewati total dan sessionStorage
+  tidak diubah. JavaScript nonaktif: tidak ada overlay di SSR; hero tetap tampil.
+  Perubahan media query ke reduced saat berjalan langsung menutup overlay.
+
+### Wordmark footer final
+
+- `SiteFooter` baseline mendapat `<p className="footer-mega" aria-hidden="true">`
+  berisi `site.brand.name` setelah blok konten footer dan sebelum baris
+  copyright/privasi/back-to-top. Tidak ada perubahan tautan/fakta/struktur footer.
+- Gaya: Bricolage Grotesque 800, lime di atas ink, `text-shadow` forest, ukuran
+  `clamp(1.55rem, 8.4vw, 7rem)`, line-height 0.82, letter-spacing -0.055em,
+  `white-space: nowrap`, `overflow: hidden`, lebar 100% container. Diuji 360–2560px
+  tanpa overflow horizontal.
+
+### Catatan performa final (lokal)
+
+- Lighthouse mobile lokal first visit (preloader 4,4 dtk aktif): `/` Performance
+  96, A11y 100, BP 100, SEO 100, LCP 2,7 dtk, TBT 20 ms, CLS 0; `/menu`
+  Performance 96, A11y 100, BP 100, SEO 100, LCP 2,8 dtk, TBT 20 ms, CLS 0.
+- Kunjungan berulang tanpa preloader diukur via Playwright (sessionStorage sudah
+  terisi, viewport mobile 412×823): `/` LCP ~108 ms, `/menu` LCP ~84 ms, TBT 0,
+  CLS 0 pada lingkungan lokal tanpa throttling. Lighthouse CLI repeat terpisah
+  tidak dijalankan karena tiap run memakai profil baru dan menghapus storage;
+  angka repeat ini adalah pengukuran lokal non-Lighthouse.
+- Axe-core 6 route × desktop 1440/mobile 360: 0 violation. `lint`, `tsc --noEmit`,
+  dan `build` lulus. Browser matrix 360/768/1440/2560: tanpa overflow, tanpa
+  console/page error, preloader first visit ~4,4 dtk, reload/internal tidak
+  tampil, reduced/no-JS aman, anchor & scroll-spy Menu lama benar.
+
 ## 1. Arah Visual
 
 **Konsep:** *court-side coffee club*. Situs terasa seperti poster klub padel yang
@@ -131,9 +390,9 @@ Video tidak pernah dipasang di hero LCP.
 ## 3. Motion Spec
 
 Prinsip: animasi hanya `transform`/`translate`/`opacity`, memakai CSS animation,
-Web Animations API, dan IntersectionObserver; tidak ada dependency animasi baru;
-semua listener dibersihkan saat unmount. Target 60fps; tidak ada animasi yang
-menunda LCP.
+Web Animations API, dan IntersectionObserver; dependency animasi tambahan hanya
+`gsap` untuk timeline preloader (tanpa ScrollTrigger/Lenis); semua listener
+dibersihkan saat unmount. Target 60fps; tidak ada animasi yang menunda LCP.
 
 ### Signature Motion — "Rally Ball" (Beranda)
 

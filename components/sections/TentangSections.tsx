@@ -9,7 +9,7 @@ import {
   MapPinIcon,
   WhatsAppIcon,
 } from "@/components/ui/Icons";
-import { FACILITY_ICONS } from "@/lib/facility-icons";
+import { RevealText } from "@/components/ui/RevealText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getSiteContent, getTentangContent } from "@/lib/content";
 import {
@@ -25,18 +25,23 @@ export function TentangHero() {
 
   return (
     <section className="tentang-hero relative overflow-hidden">
-      <div className="tentang-hero-blob" aria-hidden="true" />
       <div className="container-shell relative z-10 grid items-center gap-12 pb-14 pt-10 sm:pb-20 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr]">
-        <div data-reveal>
-          <h1 className="display-title text-[clamp(2.5rem,6.2vw,4.8rem)] text-ink">
-            {hero.title}
+        <div>
+          <h1
+            className="display-title text-[clamp(2.5rem,6.2vw,4.8rem)] text-ink"
+            data-hero-reveal="text"
+          >
+            <RevealText text={hero.title} />
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          <p
+            className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+            data-hero-reveal="subtitle"
+          >
             {hero.subtitle}
           </p>
         </div>
 
-        <div className="tentang-hero-collage" data-reveal>
+        <div className="tentang-hero-collage" data-hero-reveal="visual">
           <div className="photo-frame tentang-hero-main">
             <Image
               src={hero.image.src}
@@ -44,7 +49,8 @@ export function TentangHero() {
               fill
               preload
               fetchPriority="high"
-              sizes="(min-width: 1024px) 460px, 92vw"
+              quality={65}
+              sizes="(min-width: 1024px) 460px, 86vw"
               className="object-cover"
             />
           </div>
@@ -72,14 +78,22 @@ export function StorySection() {
       <div className="container-shell grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <SectionHeading id="story-title" title={story.title} />
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+          <div
+            className="mt-6 space-y-4 text-base leading-relaxed text-muted sm:text-lg"
+            data-reveal="fade-rise"
+            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+          >
             {story.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
         </div>
 
-        <figure className="story-quote" data-reveal>
+        <figure
+          className="story-quote"
+          data-reveal="fade-rise"
+          style={{ "--reveal-delay": "140ms" } as React.CSSProperties}
+        >
           <span className="story-quote-mark" aria-hidden="true">
             &ldquo;
           </span>
@@ -105,7 +119,11 @@ export function GallerySection() {
         <SectionHeading id="gallery-title" title={vibe.title} body={vibe.body} />
         <div className="tentang-gallery mt-10">
           {vibe.images.map((image) => (
-            <figure key={image.src} className="gallery-card">
+            <figure
+              key={image.src}
+              className="gallery-card"
+              data-reveal="image-reveal"
+            >
               <div className="photo-frame gallery-frame">
                 <Image
                   src={image.src}
@@ -115,9 +133,7 @@ export function GallerySection() {
                   className="object-cover"
                 />
               </div>
-              <figcaption className="mt-3 font-mono text-xs font-bold uppercase tracking-[0.06em] text-green">
-                {image.caption}
-              </figcaption>
+              <figcaption className="gallery-caption">{image.caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -147,6 +163,7 @@ export function TentangVideos() {
               className={`video-card ${
                 index === 0 ? "video-card-portrait" : "video-card-landscape"
               }`}
+              data-reveal="image-reveal"
             >
               <div className="video-frame">
                 <AmbientVideo
@@ -178,21 +195,22 @@ export function FacilitiesSection() {
           title={facilities.title}
           tone="dark"
         />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {facilities.items.map((item) => {
-            const Icon = FACILITY_ICONS[item.icon];
-            return (
-              <article key={item.title} className="facility-card">
-                <span className="facility-icon" aria-hidden="true">
-                  <Icon className="h-6 w-6" />
-                </span>
-                <h3 className="mt-5 font-display text-2xl font-extrabold leading-tight text-paper">
-                  {item.title}
-                </h3>
-                <p className="mt-2 leading-relaxed text-paper/75">{item.text}</p>
-              </article>
-            );
-          })}
+        <div
+          className="facilities-list mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2"
+          data-reveal="stagger-random"
+        >
+          {facilities.items.map((item) => (
+            <article
+              key={item.title}
+              className="facility-item"
+              data-stagger-item
+            >
+              <h3 className="font-display text-2xl font-extrabold leading-tight text-paper">
+                {item.title}
+              </h3>
+              <p className="mt-2 leading-relaxed text-paper/75">{item.text}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -222,7 +240,7 @@ export function TentangLocationSection() {
           />
           <div
             className="mt-6 flex flex-wrap gap-3"
-            data-reveal
+            data-reveal="fade-rise"
             style={{ "--reveal-delay": "100ms" } as React.CSSProperties}
           >
             <ActionLink
@@ -244,8 +262,11 @@ export function TentangLocationSection() {
           </div>
         </div>
 
-        <div className="contact-grid min-w-0">
-          <div className="info-card min-w-0 sm:col-span-2">
+        <div
+          className="contact-grid min-w-0"
+          data-reveal="stagger-random"
+        >
+          <div className="info-card min-w-0 sm:col-span-2" data-stagger-item>
             <p className="info-label">
               <MapPinIcon className="h-4 w-4" />
               {location.addressLabel}
@@ -255,7 +276,7 @@ export function TentangLocationSection() {
             </p>
           </div>
 
-          <div className="info-card min-w-0">
+          <div className="info-card min-w-0" data-stagger-item>
             <p className="info-label">
               <ClockIcon className="h-4 w-4" />
               {location.hoursLabel}
@@ -266,7 +287,7 @@ export function TentangLocationSection() {
             <p className="mt-1 text-sm text-muted">{site.hours.label}</p>
           </div>
 
-          <div className="info-card min-w-0">
+          <div className="info-card min-w-0" data-stagger-item>
             <p className="info-label">
               <WhatsAppIcon className="h-4 w-4" />
               {location.whatsappLabel}
@@ -299,7 +320,7 @@ export function TentangLocationSection() {
         </div>
         </div>
 
-        <div className="mt-8 min-w-0">
+        <div className="mt-8 min-w-0" data-reveal="image-reveal">
           <GoogleMapEmbed />
         </div>
       </div>
