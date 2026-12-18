@@ -8,7 +8,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { PageEnter } from "@/components/motion/PageEnter";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { Preloader } from "@/components/preloader/Preloader";
 import { getSiteContent } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
@@ -35,6 +37,8 @@ const spaceMono = Space_Mono({
 
 const site = getSiteContent();
 const ogImage = site.seo.ogImage;
+
+const heroHoldScript = `(function(){try{var root=document.documentElement;var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduced)return;var seen=false;try{seen=window.sessionStorage.getItem("gr-preloader-seen")==="1";}catch(e){}if(seen)return;root.dataset.heroHold="true";root.dataset.bootCover="true";var cleanup=function(){delete root.dataset.heroHold;delete root.dataset.bootCover;};var check=window.setTimeout(function(){if(!document.querySelector(".preloader")){cleanup();}},3000);var fail=window.setTimeout(cleanup,6500);window.addEventListener("site:preloader-done",function(){window.clearTimeout(check);},{once:true});}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -82,12 +86,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="id"
       className={`${bricolage.variable} ${dmSans.variable} ${spaceMono.variable}`}
+      suppressHydrationWarning
     >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: heroHoldScript }} />
         <SiteHeader />
-        {children}
+        <PageEnter>{children}</PageEnter>
         <SiteFooter />
         <ScrollReveal />
+        <Preloader brandName={site.brand.name} />
       </body>
     </html>
   );

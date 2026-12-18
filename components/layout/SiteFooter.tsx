@@ -25,8 +25,11 @@ export function SiteFooter() {
   return (
     <footer className="site-footer on-dark relative overflow-hidden">
       <div className="container-shell relative z-10 py-14 sm:py-20">
-        <div className="grid gap-10 border-b border-[var(--line-light)] pb-10 lg:grid-cols-[1.05fr_1fr]">
-          <div>
+        <div
+          className="grid gap-10 border-b border-[var(--line-light)] pb-10 lg:grid-cols-[1.05fr_1fr]"
+          data-reveal="stagger-random"
+        >
+          <div data-stagger-item>
             <div className="flex items-center gap-3">
               <span className="footer-logo">
                 <Image
@@ -52,7 +55,7 @@ export function SiteFooter() {
           </div>
 
           <div className="grid gap-8 sm:grid-cols-3">
-            <div>
+            <div data-stagger-item>
               <h2 className="footer-heading">{site.footer.exploreTitle}</h2>
               <ul className="mt-4 space-y-2.5">
                 {site.nav.items.map((item) => (
@@ -65,7 +68,7 @@ export function SiteFooter() {
               </ul>
             </div>
 
-            <div>
+            <div data-stagger-item>
               <h2 className="footer-heading">{site.footer.visitTitle}</h2>
               <p className="mt-4 flex gap-2 text-sm leading-relaxed text-paper/75">
                 <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
@@ -83,7 +86,7 @@ export function SiteFooter() {
               </a>
             </div>
 
-            <div>
+            <div data-stagger-item>
               <h2 className="footer-heading">{site.footer.contactTitle}</h2>
               <ul className="mt-4 space-y-2">
                 <li>
@@ -115,6 +118,12 @@ export function SiteFooter() {
           </div>
         </div>
 
+        <div className="footer-mega-mask" data-reveal="wordmark">
+          <p className="footer-mega" aria-hidden="true">
+            <span className="footer-mega-inner">{site.brand.name}</span>
+          </p>
+        </div>
+
         <div className="flex flex-col gap-3 pt-6 text-sm text-paper/65 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p>{site.footer.copyright}</p>
@@ -125,7 +134,7 @@ export function SiteFooter() {
               {site.footer.privacyLabel}
             </Link>
           </div>
-          <a href="#top" className="footer-link inline-flex items-center gap-1.5">
+          <a href="#konten" className="footer-link inline-flex items-center gap-1.5">
             <span>{site.footer.backToTop}</span>
             <span aria-hidden="true">↑</span>
           </a>

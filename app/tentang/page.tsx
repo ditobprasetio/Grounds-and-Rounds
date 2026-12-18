@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHydrationSignal } from "@/components/motion/PageHydrationSignal";
 import { CtaBand } from "@/components/sections/CtaBand";
 import {
   FacilitiesSection,
@@ -54,6 +55,7 @@ export default function TentangPage() {
             external: true,
           }}
         />
+              <PageHydrationSignal />
       </main>
       <JsonLd data={getBusinessJsonLd()} />
     </>

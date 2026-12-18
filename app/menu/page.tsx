@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MenuCategoryNav } from "@/components/motion/MenuCategoryNav";
+import { PageHydrationSignal } from "@/components/motion/PageHydrationSignal";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { MenuGallery, MenuHero, MenuList } from "@/components/sections/MenuSections";
 import { getMenuContent, getSiteContent } from "@/lib/content";
@@ -49,6 +50,7 @@ export default function MenuPage() {
           external: true,
         }}
       />
-    </main>
+            <PageHydrationSignal />
+      </main>
   );
 }
